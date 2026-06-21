@@ -1,5 +1,5 @@
-const SUPABASE_URL = 'https://cjtxdepikvsasibvilxa.supabase.co';
-const SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqdHhkZXBpa3ZzYXNpYnZpbHhhIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NTYxNDAxMywiZXhwIjoyMDkxMTkwMDEzfQ.ysMgj33q4P73KSYOoL-ZRQVGAwi2c3qoucsilsgwTZo';
+const SUPABASE_URL = 'https://ubwzmhxpwthshwizlzka.supabase.co';
+const SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVid3ptaHhwd3Roc2h3aXpsemthIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjAzMTQ2OSwiZXhwIjoyMDk3NjA3NDY5fQ._BFm46FeqJjQArwvUiTzmQlUqKqicHZG5w_unB9uXLc';
 
 const headers = {
   'apikey': SERVICE_ROLE_KEY,

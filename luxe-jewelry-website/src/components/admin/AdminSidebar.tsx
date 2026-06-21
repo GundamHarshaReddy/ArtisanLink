@@ -6,6 +6,7 @@ import {
   ShoppingCart, 
   Users, 
   MessageSquare,
+  Mail,
   BarChart3,
   Settings
 } from 'lucide-react';
@@ -22,6 +23,7 @@ export const AdminSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }
     { id: 'orders', name: 'Orders', icon: ShoppingCart },
     { id: 'customers', name: 'Customers', icon: Users },
     { id: 'reviews', name: 'Reviews', icon: MessageSquare },
+    { id: 'messages', name: 'Messages', icon: Mail },
     { id: 'analytics', name: 'Analytics', icon: BarChart3 },
     { id: 'settings', name: 'Settings', icon: Settings },
   ];

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
+import { supabase } from '../../lib/supabase';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -11,6 +12,8 @@ export const Contact: React.FC = () => {
     subject: '',
     message: ''
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -20,16 +23,38 @@ export const Contact: React.FC = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would send this data to your backend
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    });
+    setSubmitting(true);
+    setSubmitStatus('idle');
+    try {
+      const { error } = await supabase
+        .from('contact_messages')
+        .insert([
+          {
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+            is_read: false
+          }
+        ]);
+
+      if (error) throw error;
+
+      setSubmitStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      });
+    } catch (err) {
+      console.error('Error inserting contact message:', err);
+      setSubmitStatus('error');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,8 +110,8 @@ export const Contact: React.FC = () => {
               <div>
                 <h3 className="text-lg font-cormorant font-bold text-black">Address</h3>
                 <p className="text-gray-600 font-montserrat">
-                  123 Luxury Avenue<br />
-                  New York, NY 10001
+                  Artisan Link HQ<br />
+                  Jubilee Hills, Hyderabad, India
                 </p>
               </div>
             </div>
@@ -181,14 +206,35 @@ export const Contact: React.FC = () => {
                 />
               </div>
 
+              {submitStatus === 'success' && (
+                <div className="p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm font-montserrat">
+                  Thank you for your message! It has been successfully sent to the admin.
+                </div>
+              )}
+              {submitStatus === 'error' && (
+                <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm font-montserrat">
+                  Failed to send your message. Please try again.
+                </div>
+              )}
+
               <Button
                 type="submit"
                 variant="primary"
                 size="lg"
+                disabled={submitting}
                 className="w-full flex items-center justify-center space-x-2"
               >
-                <Send size={20} />
-                <span>Send Message</span>
+                {submitting ? (
+                  <>
+                    <Loader2 className="animate-spin" size={20} />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send size={20} />
+                    <span>Send Message</span>
+                  </>
+                )}
               </Button>
             </form>
           </motion.div>

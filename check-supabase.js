@@ -1,5 +1,5 @@
-const url = 'https://cjtxdepikvsasibvilxa.supabase.co/rest/v1/products?select=*';
-const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqdHhkZXBpa3ZzYXNpYnZpbHhhIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NTYxNDAxMywiZXhwIjoyMDkxMTkwMDEzfQ.ysMgj33q4P73KSYOoL-ZRQVGAwi2c3qoucsilsgwTZo';
+const url = 'https://ubwzmhxpwthshwizlzka.supabase.co/rest/v1/products?select=*';
+const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVid3ptaHhwd3Roc2h3aXpsemthIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjAzMTQ2OSwiZXhwIjoyMDk3NjA3NDY5fQ._BFm46FeqJjQArwvUiTzmQlUqKqicHZG5w_unB9uXLc';
 
 (async () => {
   try {
@@ -25,7 +25,7 @@ const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 
     // Test 2: Check product_variants table
     console.log("\n--- Test 2: Product Variants Table ---");
-    const varRes = await fetch('https://cjtxdepikvsasibvilxa.supabase.co/rest/v1/product_variants?select=*', {
+    const varRes = await fetch('https://ubwzmhxpwthshwizlzka.supabase.co/rest/v1/product_variants?select=*', {
       headers: { 'apikey': key, 'Authorization': `Bearer ${key}` }
     });
     if (!varRes.ok) {
@@ -38,7 +38,7 @@ const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 
     // Test 3: Check product_reviews table
     console.log("\n--- Test 3: Product Reviews Table ---");
-    const revRes = await fetch('https://cjtxdepikvsasibvilxa.supabase.co/rest/v1/product_reviews?select=*', {
+    const revRes = await fetch('https://ubwzmhxpwthshwizlzka.supabase.co/rest/v1/product_reviews?select=*', {
       headers: { 'apikey': key, 'Authorization': `Bearer ${key}` }
     });
     if (!revRes.ok) {

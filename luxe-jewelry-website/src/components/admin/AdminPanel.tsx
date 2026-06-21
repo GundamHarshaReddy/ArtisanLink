@@ -6,6 +6,7 @@ import { AdminSidebar } from './AdminSidebar';
 import { AdminDashboard } from './AdminDashboard';
 import AdminProducts from './AdminContent';
 import AdminReviews from './AdminReviews';
+import AdminMessages from './AdminMessages';
 
 export const AdminPanel: React.FC = () => {
   const { isAuthenticated } = useAdminAuth();
@@ -43,6 +44,8 @@ export const AdminPanel: React.FC = () => {
         return <PlaceholderComponent title="Customers" />;
       case 'reviews':
         return <AdminReviews />;
+      case 'messages':
+        return <AdminMessages />;
       case 'analytics':
         return <PlaceholderComponent title="Analytics" />;
       case 'settings':

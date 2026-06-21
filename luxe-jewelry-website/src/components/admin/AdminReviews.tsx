@@ -346,7 +346,17 @@ const ReviewCard: React.FC<ReviewCardProps> = ({ review, onReply, onDelete }) =>
         {/* Product & Rating */}
         <div className="flex items-center justify-between mb-3">
           <div>
-            <p className="text-sm text-gray-600">Product: <span className="font-medium">{review.product_name}</span></p>
+            <p className="text-sm text-gray-600 font-montserrat">
+              Product:{' '}
+              <a
+                href={`/products/${review.product_id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-gold hover:underline cursor-pointer"
+              >
+                {review.product_name}
+              </a>
+            </p>
             <div className="flex items-center mt-1">
               {getStarRating(review.rating)}
               <span className="ml-2 text-sm text-gray-600">({review.rating}/5)</span>
@@ -487,6 +497,17 @@ const ReplyModal: React.FC<ReplyModalProps> = ({ review, onClose, onReply }) => 
             </div>
             <div>
               <h3 className="font-semibold text-gray-900">{review.user_name}</h3>
+              <p className="text-xs text-gray-500 mb-1">
+                Product:{' '}
+                <a
+                  href={`/products/${review.product_id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-gold hover:underline cursor-pointer"
+                >
+                  {review.product_name}
+                </a>
+              </p>
               <div className="flex items-center space-x-1">
                 {Array.from({ length: 5 }, (_, i) => (
                   <Star

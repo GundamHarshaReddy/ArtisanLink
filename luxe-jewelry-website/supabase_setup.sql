@@ -61,3 +61,24 @@ CREATE POLICY "Public Read Access Reviews" ON product_reviews FOR SELECT USING (
 CREATE POLICY "Admin Full Access Products" ON products FOR ALL USING (auth.role() = 'service_role');
 CREATE POLICY "Admin Full Access Variants" ON product_variants FOR ALL USING (auth.role() = 'service_role');
 CREATE POLICY "Admin Full Access Reviews" ON product_reviews FOR ALL USING (auth.role() = 'service_role');
+
+-- Create contact messages table
+CREATE TABLE contact_messages (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  is_read BOOLEAN DEFAULT false
+);
+
+-- Enable RLS for contact messages
+ALTER TABLE contact_messages ENABLE ROW LEVEL SECURITY;
+
+-- Allow public insert access so any visitor can submit a query
+CREATE POLICY "Public Insert Access Messages" ON contact_messages FOR INSERT WITH CHECK (true);
+
+-- Allow authenticated admins full access
+CREATE POLICY "Admin Full Access Messages" ON contact_messages FOR ALL USING (auth.role() = 'service_role');
+
